@@ -55,6 +55,7 @@
 .memory-album-item { height: fit-content; margin: 0; align-self: start; overflow: hidden; border-radius: 12px; background: #fff; scroll-snap-align: start; }
 .memory-album-image { position: relative; aspect-ratio: 16 / 10; min-height: 0; display: grid; place-items: center; overflow: hidden; background: linear-gradient(145deg, #dcebe8, #9bc9bd); }
 .memory-album-image img { object-fit: cover; }
+.memory-album-image img.photo-fit-contain { object-fit: contain; }
 .memory-album-image img.photo-position-top { object-position: center top; }
 .memory-album-image img.photo-position-centre { object-position: center; }
 .memory-album-image img.photo-position-bottom { object-position: center bottom; }

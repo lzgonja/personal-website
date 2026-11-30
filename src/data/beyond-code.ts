@@ -10,6 +10,7 @@ export interface MemoryPhoto {
   mediaType?: "image" | "video";
   alt: string;
   caption?: string;
+  fit?: "cover" | "contain";
   position?: "top" | "centre" | "bottom";
   rotation?: number;
   size?: "small" | "medium" | "large" | "wide";
@@ -22,18 +23,33 @@ export const leadershipExperiences: LeadershipExperience[] = [
     photos: [
       {
         id: "ski-trips",
-        alt: "Mac Ski and Snowboard Club trip photograph to come",
-        caption: "More than ten ski trips across Canada brought together over 250 attendees, with travel, accommodations, and partnerships coordinated with Skican Ltd and Merit Travel.",
+        src: "/images/beyond-code/ski-club/ski-trips.jpg",
+        alt: "Mac Ski and Snowboard Club members gathered at Sunshine Village",
+        caption: "Organized more than 10 ski trips across Canada, bringing over 250 people along for the adventure 🏔️",
       },
       {
-        id: "ski-executive-team",
-        alt: "Mac Ski and Snowboard Club executive team photograph to come",
-        caption: "Our executive team of more than eight members, supported by sponsors including Red Bull, Insomnia Cookies, Nickel Brook Brewing Co., Black Fly Beverage Company, and Diamant Skiing LLC.",
+        id: "ski-team",
+        src: "/images/beyond-code/ski-club/team.jpg",
+        alt: "Mac Ski and Snowboard Club executive team gathered with handmade club signs",
+        caption: "Led an executive team of more than eight people who helped turn ambitious trip ideas into real experiences 🎿",
       },
       {
-        id: "ski-planning",
-        alt: "Mac Ski and Snowboard Club planning photograph to come",
-        caption: "Behind every trip: budgeting, expense tracking, and financial reporting that helped keep the club's operations sustainable.",
+        id: "ski-sponsors",
+        src: "/images/beyond-code/ski-club/sponsors-combined.jpg",
+        alt: "Mac Ski and Snowboard Club sponsorship moments with Insomnia Cookies and Red Bull",
+        caption: "We were lucky to have support from Insomnia Cookies, Nickel Brook Brewing Co., Black Fly Beverage Company, Diamant Skiing LLC, and Red Bull 😍",
+      },
+      {
+        id: "ski-social-events",
+        src: "/images/beyond-code/ski-club/social-events.jpg",
+        alt: "Mac Ski and Snowboard Club members gathered at a barbecue",
+        caption: "MSSC wasn’t limited to the slopes. Our socials ranged from BBQs and trivia nights to skating days and bar crawls 🌭",
+      },
+      {
+        id: "ski-skican-leafs",
+        src: "/images/beyond-code/ski-club/skican-leafs.jpg",
+        alt: "Mac Ski and Snowboard Club members attending a Toronto Maple Leafs game with Skican",
+        caption: "Working with Skican LTD came with some pretty great perks, like front row seats to Leafs games 🏒",
       },
     ],
   },
@@ -45,19 +61,19 @@ export const leadershipExperiences: LeadershipExperience[] = [
         id: "science-welcome-week-green",
         src: "/images/beyond-code/student-rep/welcome-week-green.jpg",
         alt: "Faculty of Science representatives celebrating outdoors as green powder fills the air",
-        caption: "Represented the Faculty of Science for Welcome Week 2024 and 2025",
+        caption: "Represented the Faculty of Science during Welcome Week in 2024 and 2025 ✨",
       },
       {
         id: "science-welcome-week-outdoors",
         src: "/images/beyond-code/student-rep/welcome-week-outdoors.jpg",
         alt: "Faculty of Science representatives participating in an outdoor Welcome Week event",
-        caption: "Moving first year students in to residence 🏠",
+        caption: "Helped first-year students move into residence and feel at home on campus 🏠",
       },
       {
         id: "science-welcome-week-rounds",
         src: "/images/beyond-code/student-rep/welcome-week-rounds-clean.jpg",
         alt: "Three Faculty of Science representatives meeting first-year students during Welcome Week",
-        caption: "Walking around, meeting first years, and spreading some Faculty of Science spirit 🧬",
+        caption: "Met incoming students and shared some Faculty of Science spirit 🧬",
         position: "bottom",
       },
       {

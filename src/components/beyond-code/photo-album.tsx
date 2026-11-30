@@ -43,7 +43,10 @@ export function PhotoAlbum({ photos, title }: PhotoAlbumProps) {
                   alt={photo.alt}
                   fill
                   sizes="(max-width: 760px) 82vw, 58vw"
-                  className={photo.position ? `photo-position-${photo.position}` : undefined}
+                  className={[
+                    photo.position ? `photo-position-${photo.position}` : "",
+                    photo.fit === "contain" ? "photo-fit-contain" : "",
+                  ].filter(Boolean).join(" ") || undefined}
                 />
               ) : (
                 <span>PERSONAL PHOTO TO ADD</span>
