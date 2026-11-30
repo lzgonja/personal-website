@@ -7,6 +7,7 @@ export interface LeadershipExperience {
 export interface MemoryPhoto {
   id: string;
   src?: string;
+  mediaType?: "image" | "video";
   alt: string;
   caption?: string;
   position?: "top" | "centre" | "bottom";
@@ -39,7 +40,40 @@ export const leadershipExperiences: LeadershipExperience[] = [
   {
     title: "McMaster Faculty of Science",
     role: "Student representative",
-    photos: [],
+    photos: [
+      {
+        id: "science-welcome-week-green",
+        src: "/images/beyond-code/student-rep/welcome-week-green.jpg",
+        alt: "Faculty of Science representatives celebrating outdoors as green powder fills the air",
+        caption: "Represented the Faculty of Science for Welcome Week 2024 and 2025",
+      },
+      {
+        id: "science-welcome-week-outdoors",
+        src: "/images/beyond-code/student-rep/welcome-week-outdoors.jpg",
+        alt: "Faculty of Science representatives participating in an outdoor Welcome Week event",
+        caption: "Moving first year students in to residence 🏠",
+      },
+      {
+        id: "science-welcome-week-rounds",
+        src: "/images/beyond-code/student-rep/welcome-week-rounds-clean.jpg",
+        alt: "Three Faculty of Science representatives meeting first-year students during Welcome Week",
+        caption: "Walking around, meeting first years, and spreading some Faculty of Science spirit 🧬",
+        position: "bottom",
+      },
+      {
+        id: "science-welcome-week-energy",
+        src: "/images/beyond-code/student-rep/mac-sci-energy.mp4",
+        mediaType: "video",
+        alt: "Mac Sci representatives bringing energy to Welcome Week",
+        caption: "Mac Sci brings the energy!",
+      },
+      {
+        id: "science-welcome-week-group",
+        src: "/images/beyond-code/student-rep/welcome-week-group.jpg",
+        alt: "A large group of Faculty of Science representatives gathered in a lecture hall during Welcome Week",
+        caption: "All of the science reps who make Welcome Week possible 💚",
+      },
+    ],
   },
 ];
 

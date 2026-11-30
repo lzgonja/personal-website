@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useMemo, useState } from "react";
 import type { Feature, FeatureCollection, Geometry, GeoJsonProperties } from "geojson";
 import {
@@ -8,7 +7,6 @@ import {
   Geographies,
   Geography,
   Line,
-  Marker,
   ZoomableGroup,
 } from "react-simple-maps";
 import { feature, merge } from "topojson-client";
@@ -19,9 +17,7 @@ import {
   travelRoutes,
   visitedCities,
   visitedCountries,
-  type TravelCity,
 } from "@/data/travel";
-import { withBasePath } from "@/lib/site-path";
 
 interface AtlasGeometry {
   id?: string | number;
@@ -59,13 +55,27 @@ const mapOffsets = [0];
 
 export function TravelMap() {
   const [position, setPosition] = useState(initialPosition);
-  const [hoveredCountry, setHoveredCountry] = useState<{ name: string; visited: boolean } | null>(null);
-  const [selectedCity, setSelectedCity] = useState<TravelCity | null>(null);
+  const [hoveredCountry, setHoveredCountry] = useState<{
+    name: string;
+    cities: { label: string; isSkiResort: boolean; isHome: boolean; isHikingDestination: boolean }[];
+  } | null>(null);
 
-  const countryIds = useMemo(() => new Set(visitedCountries.map((country) => country.isoNumeric.padStart(3, "0"))), []);
+  const countriesById = useMemo(() => new Map(visitedCountries.map((country) => [
+    country.isoNumeric.padStart(3, "0"),
+    {
+      ...country,
+      cities: visitedCities
+        .filter((city) => city.countryCode === country.isoAlpha2)
+        .map((city) => ({
+          label: city.name,
+          isSkiResort: city.isSkiResort ?? false,
+          isHome: city.isHome ?? false,
+          isHikingDestination: city.isHikingDestination ?? false,
+        })),
+    },
+  ])), []);
   const stats = useMemo(() => ({
     countries: new Set(visitedCountries.map((country) => country.isoAlpha2)).size,
-    cities: new Set(visitedCities.map((city) => city.id)).size,
     continents: new Set(visitedCountries.map((country) => country.continent)).size,
   }), []);
 
@@ -80,7 +90,24 @@ export function TravelMap() {
           <button type="button" onClick={() => setPosition(initialPosition)} aria-label="Reset map view">⌖</button>
         </div>
 
-        {hoveredCountry && <div className="country-tooltip" role="status"><strong>{hoveredCountry.name}</strong><span>{hoveredCountry.visited ? "Visited" : "Not yet visited"}</span></div>}
+        {hoveredCountry && (
+          <div className="country-tooltip" role="status">
+            <strong>{hoveredCountry.name}</strong>
+            {hoveredCountry.cities.length > 0 ? (
+              <>
+                <span>Places visited</span>
+                <ul>{hoveredCountry.cities.map((city) => (
+                  <li key={city.label}>
+                    {city.label}
+                    {city.isSkiResort && <span className="ski-resort-icon" aria-label="Ski destination">🎿</span>}
+                    {city.isHome && <span className="home-place-icon" aria-label="Home">🏠</span>}
+                    {city.isHikingDestination && <span className="hiking-place-icon" aria-label="Mountain destination">⛰️</span>}
+                  </li>
+                ))}</ul>
+              </>
+            ) : <span>Not yet visited</span>}
+          </div>
+        )}
 
         <ComposableMap projection="geoEqualEarth" projectionConfig={{ scale: 155 }} aria-label="Interactive world map">
           <ZoomableGroup
@@ -102,18 +129,20 @@ export function TravelMap() {
                     {({ geographies }) => geographies.map((geo) => {
                       const id = String(geo.id ?? "").padStart(3, "0");
                       const name = (geo.properties as { name?: string } | null)?.name ?? "Unknown country";
-                      const visited = countryIds.has(id);
+                      const cities = countriesById.get(id)?.cities ?? [];
+                      const visited = cities.length > 0;
+                      const hoverDetails = { name, cities };
                       return (
                         <Geography
                           key={geo.rsmKey}
                           geography={geo}
                           className={visited ? "map-country is-visited" : "map-country"}
-                          onMouseEnter={isPrimaryWorld ? () => setHoveredCountry({ name, visited }) : undefined}
+                          onMouseEnter={isPrimaryWorld ? () => setHoveredCountry(hoverDetails) : undefined}
                           onMouseLeave={isPrimaryWorld ? () => setHoveredCountry(null) : undefined}
-                          onFocus={isPrimaryWorld ? () => setHoveredCountry({ name, visited }) : undefined}
+                          onFocus={isPrimaryWorld ? () => setHoveredCountry(hoverDetails) : undefined}
                           onBlur={isPrimaryWorld ? () => setHoveredCountry(null) : undefined}
                           tabIndex={isPrimaryWorld ? 0 : -1}
-                          aria-label={isPrimaryWorld ? `${name}, ${visited ? "visited" : "not visited"}` : undefined}
+                          aria-label={isPrimaryWorld ? `${name}. ${visited ? `Places visited: ${cities.map((city) => city.label).join(", ")}` : "Not yet visited"}` : undefined}
                         />
                       );
                     })}
@@ -126,34 +155,11 @@ export function TravelMap() {
                     });
                     return coordinates.length > 1 ? <Line key={route.id} coordinates={coordinates} className="travel-route" /> : null;
                   })}
-
-                  {visitedCities.map((city) => (
-                    <Marker key={city.id} coordinates={[city.longitude, city.latitude]}>
-                      <g transform={`scale(${0.42 / Math.sqrt(position.zoom)})`}>
-                        <g transform="translate(0 -11)">
-                          <g
-                            className="city-pin"
-                            role={isPrimaryWorld ? "button" : undefined}
-                            tabIndex={isPrimaryWorld ? 0 : -1}
-                            aria-label={isPrimaryWorld ? `Open memory from ${city.name}, ${city.countryName}` : undefined}
-                            onClick={isPrimaryWorld ? () => setSelectedCity(city) : undefined}
-                            onKeyDown={isPrimaryWorld ? (event) => (event.key === "Enter" || event.key === " ") && setSelectedCity(city) : undefined}
-                          >
-                            <path d="M0-9c-5 0-8 3.7-8 8.2C-8 5 0 11 0 11S8 5 8-.8C8-5.3 5-9 0-9Z" />
-                            <circle cy="-1" r="2.6" />
-                          </g>
-                        </g>
-                      </g>
-                    </Marker>
-                  ))}
                 </g>
               );
             })}
           </ZoomableGroup>
         </ComposableMap>
-
-        {selectedCity && <CityMemory city={selectedCity} onClose={() => setSelectedCity(null)} />}
-
         {visitedCountries.length === 0 && (
           <div className="map-empty-message">
             <strong>Your travel map starts here.</strong>
@@ -161,20 +167,18 @@ export function TravelMap() {
           </div>
         )}
 
-        <div className="map-key" aria-hidden="true"><span><i />Visited country</span><span><b />Visited city</span></div>
+        <div className="map-key" aria-hidden="true"><span><i />Visited country</span></div>
       </div>
 
       <aside className="travel-sidebar" aria-label="Travel summary">
         <div className="travel-stats">
           <Stat icon="◎" value={stats.countries} label="Countries explored" empty={visitedCountries.length === 0} />
-          <Stat icon="⌖" value={stats.cities} label="Cities visited" empty={visitedCities.length === 0} />
           <Stat icon="△" value={stats.continents} label="Continents visited" empty={visitedCountries.length === 0} />
         </div>
         <div className="travel-memories-note">
-          <h3>A few favourite side quests...</h3>
+          <h3>A few favourite memories</h3>
           <ul>{favouriteTravelMemories.map((memory) => <li key={memory}>{memory}</li>)}</ul>
         </div>
-        <p className="where-next">Where to next? →</p>
       </aside>
     </div>
   );
@@ -182,16 +186,4 @@ export function TravelMap() {
 
 function Stat({ icon, value, label, empty }: { icon: string; value: number; label: string; empty: boolean }) {
   return <div className="travel-stat"><span aria-hidden="true">{icon}</span><strong>{empty ? "—" : value}</strong><p>{label}</p></div>;
-}
-
-function CityMemory({ city, onClose }: { city: TravelCity; onClose: () => void }) {
-  return (
-    <article className="city-memory-card">
-      <button type="button" onClick={onClose} aria-label="Close city memory">×</button>
-      {city.photo && <Image src={withBasePath(city.photo)} alt={`A memory from ${city.name}`} width={420} height={260} />}
-      <h3>{city.name}, {city.countryName}</h3>
-      {city.year && <span>{city.year}</span>}
-      {city.memory && <p>{city.memory}</p>}
-    </article>
-  );
 }

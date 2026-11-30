@@ -60,7 +60,6 @@ export default function BeyondCodePage() {
         <div className="beyond-shell">
           <div className="outdoor-heading">
             <h2 id="outdoor-title">Somewhere, doing something.</h2>
-            <p><em>Because saying yes is kind of my thing.</em></p>
           </div>
           <AdventureScrapbook photos={outdoorMemories} />
         </div>
@@ -70,7 +69,7 @@ export default function BeyondCodePage() {
         <div className="beyond-shell">
           <div className="travel-introduction">
             <div>
-              <h2 id="travel-title">A little collection of everywhere my curiosity has taken me.</h2>
+              <h2 id="travel-title">The world (as I&apos;ve seen it)</h2>
             </div>
           </div>
           <TravelMap />

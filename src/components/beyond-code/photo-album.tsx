@@ -22,7 +22,7 @@ export function PhotoAlbum({ photos, title }: PhotoAlbumProps) {
   return (
     <div className="memory-album">
       <div className="memory-album-bar">
-        <span>{photos.length > 0 ? `${photos.length} PHOTOS` : "PHOTO ALBUM"}</span>
+        <span>{photos.length > 0 ? `${photos.length} MEMORIES` : "PHOTO ALBUM"}</span>
         <div>
           <button type="button" onClick={() => move(-1)} aria-label={`Show previous ${title} photograph`}>←</button>
           <button type="button" onClick={() => move(1)} aria-label={`Show next ${title} photograph`}>→</button>
@@ -32,13 +32,26 @@ export function PhotoAlbum({ photos, title }: PhotoAlbumProps) {
         {displayPhotos.map((photo) => (
           <figure className="memory-album-item" key={photo.id}>
             <div className="memory-album-image">
-              {photo.src ? (
-                <Image src={withBasePath(photo.src)} alt={photo.alt} fill sizes="(max-width: 760px) 82vw, 58vw" />
+              {photo.src && photo.mediaType === "video" ? (
+                <video controls playsInline preload="metadata" aria-label={photo.alt}>
+                  <source src={withBasePath(photo.src)} type="video/mp4" />
+                  Your browser does not support embedded videos.
+                </video>
+              ) : photo.src ? (
+                <Image
+                  src={withBasePath(photo.src)}
+                  alt={photo.alt}
+                  fill
+                  sizes="(max-width: 760px) 82vw, 58vw"
+                  className={photo.position ? `photo-position-${photo.position}` : undefined}
+                />
               ) : (
                 <span>PERSONAL PHOTO TO ADD</span>
               )}
             </div>
-            {photo.caption && <figcaption>{photo.caption}</figcaption>}
+            {photo.caption && (
+              <figcaption>{photo.caption}</figcaption>
+            )}
           </figure>
         ))}
       </div>
