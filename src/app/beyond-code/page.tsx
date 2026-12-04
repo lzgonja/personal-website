@@ -5,6 +5,7 @@ import { AdventureScrapbook } from "@/components/beyond-code/adventure-scrapbook
 import { PhotoAlbum } from "@/components/beyond-code/photo-album";
 import { TravelMap } from "@/components/beyond-code/travel-map";
 import { leadershipExperiences, outdoorMemories } from "@/data/beyond-code";
+import { withBasePath } from "@/lib/site-path";
 
 export const metadata: Metadata = {
   title: "Beyond Code",
@@ -27,7 +28,7 @@ export default function BeyondCodePage() {
             <figure className="hero-journal-photo hero-photo-main">
               <div>
                 <Image
-                  src="/images/beyond-code/hero/budapest.jpg"
+                  src={withBasePath("/images/beyond-code/hero/budapest.jpg")}
                   alt="Lana in front of the Hungarian Parliament Building at night"
                   fill
                   priority
@@ -38,7 +39,7 @@ export default function BeyondCodePage() {
             <figure className="hero-journal-photo hero-photo-small">
               <div>
                 <Image
-                  src="/images/beyond-code/hero/ski-snapshot.jpg"
+                  src={withBasePath("/images/beyond-code/hero/ski-snapshot.jpg")}
                   alt="Lana skiing in the mountains"
                   fill
                   sizes="(max-width: 759px) 42vw, 240px"
