@@ -1,63 +1,89 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 
-import { SectionMarker } from "@/components/page-shell";
+import { AdventureScrapbook } from "@/components/beyond-code/adventure-scrapbook";
+import { PhotoAlbum } from "@/components/beyond-code/photo-album";
+import { TravelMap } from "@/components/beyond-code/travel-map";
+import { leadershipExperiences, outdoorMemories } from "@/data/beyond-code";
 
 export const metadata: Metadata = {
   title: "Beyond Code",
-  description: "A scrapbook of Lana Zgonjanin's interests, adventures, and experiences beyond technology.",
+  description: "Leadership, outdoor adventures, and travel memories from Lana Zgonjanin's life beyond technology.",
 };
-
-const scrapbookItems = [
-  { number: "01", title: "Skiing", note: "Photograph and caption placeholder" },
-  { number: "02", title: "Adventures", note: "Story, location, and photograph placeholder" },
-  { number: "03", title: "Travel", note: "Travel memory and caption placeholder" },
-  { number: "04", title: "Organizing events", note: "Event detail and photograph placeholder" },
-  { number: "05", title: "Other interests", note: "More side quests to be added" },
-];
 
 export default function BeyondCodePage() {
   return (
-    <>
-      <header className="page-intro beyond-intro page-shell">
-        <span className="mono-label">BEYOND CODE / FAVOURITE PAGE ♥</span>
-        <h1>Usually on another<br /><em>side quest.</em></h1>
-        <p>This is the less linear part of the portfolio: a home for the people, places, events, and adventures that happen away from a screen.</p>
-      </header>
-
-      <section className="club-section page-shell" aria-labelledby="club-heading">
-        <SectionMarker index="01" label="LEADERSHIP" />
-        <div className="club-grid">
-          <div className="scrapbook-frame featured-frame" aria-label="McMaster Ski and Snowboard Club photograph placeholder" role="img">
-            <span>PHOTO PLACEHOLDER</span><i>club / mountain / event</i>
+    <div>
+      <header className="beyond-hero">
+        <div className="beyond-shell beyond-hero-grid">
+          <div className="beyond-hero-copy">
+            <h1>Life beyond <em>the screen</em></h1>
+            <p className="beyond-lead">
+              What can&apos;t be captured in a GitHub contribution graph.
+            </p>
           </div>
-          <div>
-            <span className="mono-label">MCMASTER SKI &amp; SNOWBOARD CLUB</span>
-            <h2 id="club-heading">President,<br /><em>and chief side-quest organiser.</em></h2>
-            <p>I served as president of the McMaster Ski and Snowboard Club.</p>
-            <p className="content-placeholder">Dates, responsibilities, event details, and a personal reflection will be added after review.</p>
+
+          <div className="hero-photo-stack" aria-label="Personal photographs" role="group">
+            <figure className="hero-journal-photo hero-photo-main">
+              <div>
+                <Image
+                  src="/images/beyond-code/hero/budapest.jpg"
+                  alt="Lana in front of the Hungarian Parliament Building at night"
+                  fill
+                  priority
+                  sizes="(max-width: 759px) 78vw, 510px"
+                />
+              </div>
+            </figure>
+            <figure className="hero-journal-photo hero-photo-small">
+              <div>
+                <Image
+                  src="/images/beyond-code/hero/ski-snapshot.jpg"
+                  alt="Lana skiing in the mountains"
+                  fill
+                  sizes="(max-width: 759px) 42vw, 240px"
+                />
+              </div>
+            </figure>
           </div>
         </div>
-      </section>
+      </header>
 
-      <section className="scrapbook-section" aria-labelledby="scrapbook-heading">
-        <div className="page-shell">
-          <SectionMarker index="02" label="SCRAPBOOK" />
-          <div className="scrapbook-heading">
-            <h2 id="scrapbook-heading">A collection of<br /><em>good detours.</em></h2>
-            <p>The frames below are intentionally labelled placeholders for future personal photographs and real captions.</p>
-          </div>
-          <div className="scrapbook-grid">
-            {scrapbookItems.map((item) => (
-              <article className="scrapbook-item" key={item.number}>
-                <div className="scrapbook-frame" aria-label={`${item.title} photograph placeholder`} role="img">
-                  <span>PHOTO {item.number}</span><i>{item.note}</i>
+      <section className="beyond-section leadership-section" aria-label="Leadership and community">
+        <div className="beyond-shell">
+          <div className="leadership-experiences">
+            {leadershipExperiences.map((experience) => (
+              <article className="leadership-experience" key={experience.title}>
+                <div className="leadership-story">
+                  <p className="experience-role">{experience.role}</p>
+                  <h3>{experience.title}</h3>
                 </div>
-                <div><span className="mono-label">{item.number}</span><h3>{item.title}</h3><p className="content-placeholder">Caption to be written</p></div>
+                <PhotoAlbum photos={experience.photos} title={experience.title} />
               </article>
             ))}
           </div>
         </div>
       </section>
-    </>
+
+      <section className="beyond-section outdoor-section" aria-labelledby="outdoor-title">
+        <div className="beyond-shell">
+          <div className="outdoor-heading">
+            <h2 id="outdoor-title">Somewhere, doing something.</h2>
+          </div>
+          <AdventureScrapbook photos={outdoorMemories} />
+        </div>
+      </section>
+
+      <section className="beyond-section travel-section" aria-labelledby="travel-title">
+        <div className="beyond-shell">
+          <div className="travel-introduction">
+            <div>
+              <h2 id="travel-title">The world (as I&apos;ve seen it)</h2>
+            </div>
+          </div>
+          <TravelMap />
+        </div>
+      </section>
+    </div>
   );
 }
