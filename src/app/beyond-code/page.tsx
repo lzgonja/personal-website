@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 
 import { AdventureScrapbook } from "@/components/beyond-code/adventure-scrapbook";
 import { PhotoAlbum } from "@/components/beyond-code/photo-album";
@@ -16,25 +17,33 @@ export default function BeyondCodePage() {
       <header className="beyond-hero">
         <div className="beyond-shell beyond-hero-grid">
           <div className="beyond-hero-copy">
-            <h1>Life beyond <em>the screen.</em></h1>
+            <h1>Life beyond <em>the screen</em></h1>
             <p className="beyond-lead">
-              The less linear part of my portfolio: a field journal for the people, places,
-              events, and adventures that happen away from a screen.
+              What can&apos;t be captured in a GitHub contribution graph.
             </p>
           </div>
 
-          <div className="hero-photo-stack" aria-label="Future personal photographs" role="group">
+          <div className="hero-photo-stack" aria-label="Personal photographs" role="group">
             <figure className="hero-journal-photo hero-photo-main">
-              <div role="img" aria-label="Landscape photograph placeholder">
-                <span>HERO PHOTOGRAPH</span>
+              <div>
+                <Image
+                  src="/images/beyond-code/hero/budapest.jpg"
+                  alt="Lana in front of the Hungarian Parliament Building at night"
+                  fill
+                  priority
+                  sizes="(max-width: 759px) 78vw, 510px"
+                />
               </div>
-              <figcaption>A favourite view · caption to come</figcaption>
             </figure>
             <figure className="hero-journal-photo hero-photo-small">
-              <div role="img" aria-label="Snapshot placeholder">
-                <span>SNAPSHOT</span>
+              <div>
+                <Image
+                  src="/images/beyond-code/hero/ski-snapshot.jpg"
+                  alt="Lana skiing in the mountains"
+                  fill
+                  sizes="(max-width: 759px) 42vw, 240px"
+                />
               </div>
-              <figcaption>A good detour</figcaption>
             </figure>
           </div>
         </div>

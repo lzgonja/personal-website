@@ -11,7 +11,8 @@ export interface MemoryPhoto {
   alt: string;
   caption?: string;
   fit?: "cover" | "contain";
-  position?: "top" | "centre" | "bottom";
+  orientation?: "landscape" | "portrait";
+  position?: "top" | "centre" | "bottom" | "slightly-down";
   rotation?: number;
   size?: "small" | "medium" | "large" | "wide";
 }
@@ -32,16 +33,17 @@ export const leadershipExperiences: LeadershipExperience[] = [
         src: "/images/beyond-code/ski-club/team.jpg",
         alt: "Mac Ski and Snowboard Club executive team gathered with handmade club signs",
         caption: "Led an executive team of more than eight people who helped turn ambitious trip ideas into real experiences 🎿",
+        position: "slightly-down",
       },
       {
         id: "ski-sponsors",
-        src: "/images/beyond-code/ski-club/sponsors-combined.jpg",
+        src: "/images/beyond-code/ski-club/sponsors-combined-v2.jpg",
         alt: "Mac Ski and Snowboard Club sponsorship moments with Insomnia Cookies and Red Bull",
         caption: "We were lucky to have support from Insomnia Cookies, Nickel Brook Brewing Co., Black Fly Beverage Company, Diamant Skiing LLC, and Red Bull 😍",
       },
       {
         id: "ski-social-events",
-        src: "/images/beyond-code/ski-club/social-events.jpg",
+        src: "/images/beyond-code/ski-club/social-events-v3.jpg",
         alt: "Mac Ski and Snowboard Club members gathered at a barbecue",
         caption: "MSSC wasn’t limited to the slopes. Our socials ranged from BBQs and trivia nights to skating days and bar crawls 🌭",
       },
@@ -96,10 +98,60 @@ export const leadershipExperiences: LeadershipExperience[] = [
 // Replace these placeholders with personal images. Layout properties keep the
 // scrapbook composition stable without requiring component edits.
 export const outdoorMemories: MemoryPhoto[] = [
-  { id: "outdoor-1", alt: "Outdoor memory placeholder", caption: "Caption to add", rotation: -3, size: "large" },
-  { id: "outdoor-2", alt: "Outdoor memory placeholder", rotation: 2, size: "medium" },
-  { id: "outdoor-3", alt: "Outdoor memory placeholder", caption: "Caption to add", rotation: -1, size: "wide" },
-  { id: "outdoor-4", alt: "Outdoor memory placeholder", rotation: 4, size: "small" },
-  { id: "outdoor-5", alt: "Outdoor memory placeholder", caption: "Caption to add", rotation: -2, size: "medium" },
-  { id: "outdoor-6", alt: "Outdoor memory placeholder", rotation: 1, size: "large" },
+  {
+    id: "lake-bled",
+    src: "/images/beyond-code/journal/lake-bled.jpg",
+    alt: "Lana sitting beside Lake Bled with the lake and mountains behind her",
+    rotation: -3,
+    orientation: "landscape",
+  },
+  {
+    id: "snowy-mountains",
+    src: "/images/beyond-code/journal/journal-02.jpg",
+    alt: "Lana standing in front of snow-covered mountain peaks",
+    rotation: 4,
+    orientation: "portrait",
+  },
+  {
+    id: "ski-summit",
+    src: "/images/beyond-code/journal/journal-05.jpg",
+    alt: "Three skiers standing together at a snowy mountain summit",
+    rotation: 2,
+    orientation: "landscape",
+  },
+  {
+    id: "mountain-river",
+    src: "/images/beyond-code/journal/journal-04.jpg",
+    alt: "Lana hiking beside a clear river beneath a mountain",
+    rotation: -1,
+    orientation: "portrait",
+  },
+  {
+    id: "snow-day",
+    src: "/images/beyond-code/journal/journal-06.jpg",
+    alt: "Friends posing together in the snow while skiing",
+    rotation: 1,
+    orientation: "landscape",
+  },
+  {
+    id: "pebble-beach",
+    src: "/images/beyond-code/journal/journal-03.jpg",
+    alt: "Lana walking along a pebble beach beside the water",
+    rotation: -2,
+    orientation: "portrait",
+  },
+  {
+    id: "mountain-hike",
+    src: "/images/beyond-code/journal/journal-07.jpg",
+    alt: "Lana hiking beneath snow-covered mountain peaks",
+    rotation: -2,
+    orientation: "landscape",
+  },
+  {
+    id: "mountain-lake",
+    src: "/images/beyond-code/journal/mountain-lake-portrait.jpg",
+    alt: "Lana standing on a rock beside a mountain lake",
+    rotation: 3,
+    orientation: "portrait",
+  },
 ];

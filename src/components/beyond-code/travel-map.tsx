@@ -167,13 +167,12 @@ export function TravelMap() {
           </div>
         )}
 
-        <div className="map-key" aria-hidden="true"><span><i />Visited country</span></div>
       </div>
 
       <aside className="travel-sidebar" aria-label="Travel summary">
         <div className="travel-stats">
-          <Stat icon="◎" value={stats.countries} label="Countries explored" empty={visitedCountries.length === 0} />
-          <Stat icon="△" value={stats.continents} label="Continents visited" empty={visitedCountries.length === 0} />
+          <Stat value={stats.countries} label="Countries explored" empty={visitedCountries.length === 0} />
+          <Stat value={stats.continents} label="Continents visited" empty={visitedCountries.length === 0} />
         </div>
         <div className="travel-memories-note">
           <h3>A few favourite memories</h3>
@@ -184,6 +183,6 @@ export function TravelMap() {
   );
 }
 
-function Stat({ icon, value, label, empty }: { icon: string; value: number; label: string; empty: boolean }) {
-  return <div className="travel-stat"><span aria-hidden="true">{icon}</span><strong>{empty ? "—" : value}</strong><p>{label}</p></div>;
+function Stat({ value, label, empty }: { value: number; label: string; empty: boolean }) {
+  return <div className="travel-stat"><strong>{empty ? "—" : value}</strong><p>{label}</p></div>;
 }
